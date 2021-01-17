@@ -42,7 +42,7 @@ BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.c
 
 
 
-#### TOptionalValue
+### TOptionalValue
 
 If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise T. 
 
@@ -65,7 +65,7 @@ type
 
 
 
-#### Create
+### Create
 
 A new array can be created by call its constructor. It is also possible to reserve memory for items by the first argument.
 
