@@ -1,5 +1,3 @@
-# TArrayList 
-
 ### Table of contents
 
   * [About](#about)
