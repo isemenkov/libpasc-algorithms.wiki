@@ -54,7 +54,7 @@ type
   TOptionalValue = {$IFDEF FPC}specialize{$ENDIF} TOptional<T>;
 ```
 
-For non-existent values, returns a null TOptionalValue if defined or an EIndexOutOfRangeException is thrown.
+For non-existent values, returns a empty TOptionalValue if defined or an EIndexOutOfRangeException is thrown.
 
 ```pascal
 type
@@ -512,7 +512,7 @@ type
   TOptionalIndex = {$IFDEF FPC}specialize{$ENDIF} TOptional<LongInt>;
 ```
 
-For non-existent index, returns a null TOptionalIndex if defined or an EIndexOutOfRangeException is thrown.
+For non-existent index, returns a empty TOptionalIndex if defined or an EIndexOutOfRangeException is thrown.
 
 ```pascal
 type
