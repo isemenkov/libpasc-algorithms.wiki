@@ -6,7 +6,7 @@
   * [Insert](#insert)
     * [Append](#append)
     * [Prepend](#prepend) 
-	* [Insert](#insert)
+    * [Insert](#insert)
   * [Remove](#remove)
     * [Remove](#remove-1)
     * [Remove range](#remove-range)
@@ -38,6 +38,7 @@ uses
 type
   generic TArrayList<T, BinaryCompareFunctor> = class
 ```
+
 BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two array items in sort and search functions.
 
 
@@ -444,7 +445,7 @@ end;
 
 #### FirstEntry
 
-Retrive the iterator for first entry in a arraylist.
+Retrive the iterator for first entry in an array list.
 
 ###### Example
 
@@ -472,7 +473,7 @@ end;
 
 #### LastEntry
 
-Retrive the iterator for last entry in a arraylist.
+Retrive the iterator for last entry in an array list.
 
 ###### Example
 
@@ -562,7 +563,7 @@ end;
 
 ##### Prev
 
-Retrieve the iterator for previous entry in a  array list.
+Retrieve the iterator for previous entry in an array list.
 
 ###### Example
 
@@ -595,7 +596,7 @@ end;
 
 ##### Next
 
-Retrieve the iterator for next entry in a array list.
+Retrieve the iterator for next entry in an array list.
 
 ###### Example
 
