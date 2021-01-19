@@ -114,7 +114,7 @@ var
 begin
   arr := TIntegerArray.Create;
   
-  arr.Append(15
+  arr.Append(15);
   arr.Append(-598565101);
   
   FreeAndNil(arr);
@@ -343,6 +343,10 @@ end;
 
 Retrive the iterator for first entry in an array.
 
+```pascal
+function FirstEntry : TIterator;
+```
+
 ###### Example
 
 ```pascal
@@ -370,6 +374,10 @@ end;
 #### LastEntry
 
 Retrive the iterator for last entry in an array.
+
+```pascal
+function LastEntry : TIterator;
+```
 
 ###### Example
 
