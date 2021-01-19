@@ -84,7 +84,7 @@ type
   TIntegerArray = {$IFDEF FPC}type specialize{$ENDIF} TArrayList<Integer, TCompareFunctorInteger>;
 
 var
-  arr : TInteerArray;
+  arr : TIntegerArray;
 
 begin
   arr := TIntegerArray.Create;
@@ -122,7 +122,7 @@ var
 begin
   arr := TIntegerArray.Create;
   
-  arr.Append(15
+  arr.Append(15);
   arr.Append(-598565101);
   
   FreeAndNil(arr);
@@ -154,8 +154,8 @@ var
 begin
   arr := TIntegerArray.Create;
   
-  arr.Prepend('some string value');
-  arr.Prepend('another string');
+  arr.Prepend(12);
+  arr.Prepend(-54);
   
   FreeAndNil(arr);
 end;
@@ -447,6 +447,10 @@ end;
 
 Retrive the iterator for first entry in an array list.
 
+```pascal
+function FirstEntry : TIterator;
+```
+
 ###### Example
 
 ```pascal
@@ -474,6 +478,10 @@ end;
 #### LastEntry
 
 Retrive the iterator for last entry in an array list.
+
+```pascal
+function LastEntry : TIterator;
+```
 
 ###### Example
 
