@@ -12,6 +12,7 @@ libPasC-Algorithms is delphi and object pascal library of common data structures
     * [TSortedArray](https://github.com/isemenkov/libpasc-algorithms/wiki/TSortedArray)
     * [TList](https://github.com/isemenkov/libpasc-algorithms/wiki/TList)
     * [TAvlTree](https://github.com/isemenkov/libpasc-algorithms/wiki/TAvlTree)
+    * [THashTable](https://github.com/isemenkov/libpasc-algorithms/wiki/THashTable)
     * [TOrderedSet](https://github.com/isemenkov/libpasc-algorithms/wiki/TOrderedSet)
     * [TQueue](https://github.com/isemenkov/libpasc-algorithms/wiki/TQueue)
     * [TMemoryBuffer](https://github.com/isemenkov/libpasc-algorithms/wiki/TMemoryBuffer)
