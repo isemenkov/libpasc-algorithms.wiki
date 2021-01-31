@@ -3,18 +3,18 @@
   * [About](#about)
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
-      * [Hash functions](#hashfunctions)
+    * [Hash functions](#hashfunctions)
   * [Insert](#insert)
   * [Remove](#remove)
   * [Search](#search)
   * [NumEntries](#numentries)
   * [Iterate](#iterate)
-      * [FirstEntry](#firstentry)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Next](#next)
-          * [Key](#key)
-          * [Value](#value)
+    * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Next](#next)
+      * [Key](#key)
+      * [Value](#value)
 
 ### About
 
@@ -25,14 +25,14 @@ uses
   container.hashtable, utils.functor;
   
 type
-  generic TAvlTree<K, V, KeyBinaryCompareFunctor> = class
+  generic THashTable<K, V, KeyBinaryCompareFunctor> = class
 ```
 
-KeyBinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two keys.
+KeyBinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/wiki/TBinaryFunctor) interface and used to compare two keys.
 
 ### TOptionalValue
 
-If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/blob/master/source/utils.optional.pas) wrapper, otherwise V. 
+If macro `{$USE_OPTIONAL}` is defined, then all methods return a [TOptionalValue](https://github.com/isemenkov/pascalutils/wiki/TOptional) wrapper, otherwise V. 
 
 ```pascal
 uses
