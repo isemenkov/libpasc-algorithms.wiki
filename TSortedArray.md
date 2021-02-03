@@ -9,7 +9,6 @@
     * [Remove range](#remove-range)
     * [Clear](#clear)
   * [Search](#search)
-  * [Sort](#sort)
   * [Values](#values)
   * [Length](#length)
   * [Iterate](#iterate)
