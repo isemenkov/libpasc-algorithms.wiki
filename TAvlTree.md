@@ -6,14 +6,18 @@
   * [Insert](#insert)
   * [Remove](#remove)
   * [Search](#search)
+      * [Search](#search-1)
+      * [SearchDefault](#searchdefault)
+  * [NumEntries](#numentries)
+  * [IsEmpty](#isempty)
   * [Iterate](#iterate)
-      * [FirstEntry](#firstentry)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Prev](#prev)
-          * [Next](#next)
-          * [Key](#key)
-          * [Value](#value)
+    * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Prev](#prev)
+      * [Next](#next)
+      * [Key](#key)
+      * [Value](#value)
 
 ### About
 
@@ -141,6 +145,8 @@ end;
 
 ### Search
 
+#### Search
+
 Search an AVL tree for a value corresponding to a particular key. This uses the tree as a mapping.
 
 ```pascal
@@ -164,6 +170,95 @@ var
 begin
   tree := TIntStrAvlTree.Create;
   tree.Search(1);
+  
+  FreeAndNil(tree);
+end;
+```
+
+#### SearchDefault
+
+Search an AVL tree for a value corresponding to a particular key. Return default value if key not exists.
+
+```pascal
+function SearchDefault (Key : K; ADefault : V) : V;
+```
+
+###### Example
+
+```pascal
+uses
+  container.avltree, utils.functor;
+  
+type
+  TIntStrAvlTree = {$IFDEF FPC}type specialize{$ENDIF} TAVlTree<Integer, String, TCompareFunctorInteger>;
+
+var
+  tree : TIntStrAvlTree;
+  
+begin
+  tree := TIntStrAvlTree.Create;
+  writeln(tree.SearchDefault(1, 'none'));
+  
+  FreeAndNil(tree);
+end;
+```
+
+
+
+### NumEntries
+
+Retrieve the number of entries in the tree.
+
+```pascal
+function NumEntries : Cardinal;
+```
+
+###### Example
+
+```pascal
+uses
+  container.avltree, utils.functor;
+  
+type
+  TIntStrAvlTree = {$IFDEF FPC}type specialize{$ENDIF} TAVlTree<Integer, String, TCompareFunctorInteger>;
+
+var
+  tree : TIntStrAvlTree;
+  
+begin
+  tree := TIntStrAvlTree.Create;
+  writeln(tree.NumEnries);
+  
+  FreeAndNil(tree);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.avltree, utils.functor;
+  
+type
+  TIntStrAvlTree = {$IFDEF FPC}type specialize{$ENDIF} TAVlTree<Integer, String, TCompareFunctorInteger>;
+
+var
+  tree : TIntStrAvlTree;
+  
+begin
+  tree := TIntStrAvlTree.Create;
+  if tree.IsEmpty then
+    ;
   
   FreeAndNil(tree);
 end;
