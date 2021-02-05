@@ -7,7 +7,10 @@
   * [Insert](#insert)
   * [Remove](#remove)
   * [Search](#search)
+      * [Serach](#search-1)
+      * [SearchDefault](#searchdefault)
   * [NumEntries](#numentries)
+  * [IsEmpty](#isempty)
   * [Iterate](#iterate)
     * [FirstEntry](#firstentry)
     * [TIterator](#titerator)
@@ -174,6 +177,8 @@ end;
 
 ### Search
 
+#### Search
+
 Look up a value in a hash table by key.
 
 ```pascal
@@ -197,6 +202,34 @@ var
 begin
   hash := TIntStrHashTable.Create(@HashInteger);
   hash.Search(1);
+  
+  FreeAndNil(hash);
+end;
+```
+
+#### SearchDefault
+
+Look up a value in a hash table by key. Return default value if Key not exists.
+
+```pascal
+function SearchDefault (Key : K; ADefault : V) : V;
+```
+
+###### Example
+
+```pascal
+uses
+  container.hashtable, utils.functor;
+  
+type
+  TIntStrHashTable = {$IFDEF FPC}type specialize{$ENDIF} THashTable<Integer, String, TCompareFunctorInteger>;
+
+var
+  hash : TIntStrHashTable;
+  
+begin
+  hash := TIntStrHashTable.Create(@HashInteger);
+  hash.SearchDefault(1, 'none');
   
   FreeAndNil(hash);
 end;
@@ -227,6 +260,37 @@ var
 begin
   hash := TIntStrHashTable.Create(@HashInteger);
   writeln(hash.NumEntries);
+  
+  FreeAndNil(hash);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.hashtable, utils.functor;
+  
+type
+  TIntStrHashTable = {$IFDEF FPC}type specialize{$ENDIF} THashTable<Integer, String, TCompareFunctorInteger>;
+
+var
+  hash : TIntStrHashTable;
+  
+begin
+  hash := TIntStrHashTable.Create(@HashInteger);
+  if hash.IsEmpty then
+    ;
   
   FreeAndNil(hash);
 end;
