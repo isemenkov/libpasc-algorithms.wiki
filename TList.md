@@ -14,6 +14,7 @@
     * [NthEntry](#nthentry) 
   * [Sort](#sort)
   * [Length](#length)
+  * [IsEmpty](#isempty)
   * [Iterate](#iterate)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
@@ -339,6 +340,38 @@ Return TList size.
 
 ```pascal
 property Length : Cardinal;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.list, utils.functor;
+ 
+type
+  TIntegerList = {$IFDEF FPC}type specialize{$ENDIF} TList<Integer, TCompareFunctorInteger>;
+ 
+var
+  list : TIntegerList;
+  iterator : TIntegerList.TIterator;
+  
+begin
+  list := TIntegerList.Create;
+  if list.IsEmpty then
+    ;
+  
+  FreeAndNil(list);
+end;
 ```
 
 
