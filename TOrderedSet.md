@@ -3,18 +3,20 @@
   * [About](#about)
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
-      * [Hash functions](#hashfunctions)
+    * [Hash functions](#hashfunctions)
   * [Insert](#insert)
   * [Remove](#remove)
   * [HasValue](#hasvalue)
+  * [NumEntries](#numentries)
+  * [IsEmpty](#isempty)
   * [Union](#union)
   * [Intersection](#intersection)
   * [Iterate](#iterate)
-      * [FirstEntry](#firstentry)
-      * [TIterator](#titerator)
-          * [HasValue](#hasvalue)
-          * [Next](#next)
-          * [Value](#value)
+    * [FirstEntry](#firstentry)
+    * [TIterator](#titerator)
+      * [HasValue](#hasvalue)
+      * [Next](#next)
+      * [Value](#value)
 
 ### About
 
@@ -28,7 +30,7 @@ type
   generic TOrderedSet<T, BinaryCompareFunctor> = class
 ```
 
-BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two array items in sort and search functions.
+BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two items.
 
 ### TOptionalValue
 
@@ -199,6 +201,67 @@ begin
   if intSet.HasValue(3) then
     ;
   
+  FreeAndNil(intSet);
+end;
+```
+
+
+
+### NumEntries
+
+Retrieve the number of entries in a set.
+
+```pascal
+function NumEntries : Cardinal;
+```
+
+###### Example
+
+```pascal
+uses
+  container.orderedset, utils.functor;
+  
+type
+  TIntegerOrderedSet = {$IFDEF FPC}type specialize{$ENDIF} TOrderedSet<Integer, TCompareFunctorInteger>;
+
+var
+  intSet : TIntegerOrderedSet;
+  
+begin
+  intSet := TIntegerOrderedSet.Create(@HashInteger);
+  writeln(intSet.NumEntries);
+    
+  FreeAndNil(intSet);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.orderedset, utils.functor;
+  
+type
+  TIntegerOrderedSet = {$IFDEF FPC}type specialize{$ENDIF} TOrderedSet<Integer, TCompareFunctorInteger>;
+
+var
+  intSet : TIntegerOrderedSet;
+  
+begin
+  intSet := TIntegerOrderedSet.Create(@HashInteger);
+  if intSet.IsEmpty then
+    ;
+    
   FreeAndNil(intSet);
 end;
 ```
