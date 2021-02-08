@@ -13,8 +13,9 @@
     * [Clear](#clear)
   * [Search](#search)
   * [Sort](#sort)
-  * [Values](#values)
+  * [Value](#value)
   * [Length](#length)
+  * [IsEmpty](#isempty)
   * [Iterate](#iterate)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
@@ -199,8 +200,6 @@ end;
 
 The methods to remove data from the array. 
 
-
-
 #### Remove
 
 Remove the entry at the specified location in a TArrayList. If the item at index doesn't exists, nothing happens.
@@ -357,7 +356,7 @@ end;
 
 
 
-### Values
+### Value
 
 To get/set value for a TArrayList use Value property.
 
@@ -397,6 +396,57 @@ Get TArrayList size.
 
 ```pascal
 property Length : LongInt;
+```
+
+###### Example
+
+```pascal
+uses
+  container.arraylist, utils.functor;
+ 
+type
+  TIntegerArray = {$IFDEF FPC}type specialize{$ENDIF} TArrayList<Integer, TCompareFunctorInteger>;
+ 
+var
+  arr : TIntegerArray;
+  
+begin
+  arr := TIntegerArray.Create;
+  writeln(arr.Length);
+  
+  FreeAndNil(arr);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.arraylist, utils.functor;
+ 
+type
+  TIntegerArray = {$IFDEF FPC}type specialize{$ENDIF} TArrayList<Integer, TCompareFunctorInteger>;
+ 
+var
+  arr : TIntegerArray;
+  
+begin
+  arr := TIntegerArray.Create;
+  if arr.IsEmpty then
+    ;
+  
+  FreeAndNil(arr);
+end;
 ```
 
 
@@ -573,6 +623,10 @@ end;
 
 Retrieve the iterator for previous entry in an array list.
 
+```pascal
+function Prev : TIterator;
+```
+
 ###### Example
 
 ```pascal
@@ -605,6 +659,10 @@ end;
 ##### Next
 
 Retrieve the iterator for next entry in an array list.
+
+```pascal
+function Next : TIterator;
+```
 
 ###### Example
 
