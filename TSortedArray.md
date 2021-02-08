@@ -11,6 +11,7 @@
   * [Search](#search)
   * [Values](#values)
   * [Length](#length)
+  * [IsEmpty](#isempty)
   * [Iterate](#iterate)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
@@ -292,6 +293,57 @@ Get TSortedArray size.
 
 ```pascal
 property Length : LongInt;
+```
+
+###### Example
+
+```pascal
+uses
+  container.sortedarray, utils.functor;
+ 
+type
+  TIntegerArray = {$IFDEF FPC}type specialize{$ENDIF} TSortedArray<Integer, TCompareFunctorInteger>;
+ 
+var
+  arr : TIntegerArray;
+  
+begin
+  arr := TIntegerArray.Create;
+  writeln(arr.Length);
+  
+  FreeAndNil(arr);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.sortedarray, utils.functor;
+ 
+type
+  TIntegerArray = {$IFDEF FPC}type specialize{$ENDIF} TSortedArray<Integer, TCompareFunctorInteger>;
+ 
+var
+  arr : TIntegerArray;
+  
+begin
+  arr := TIntegerArray.Create;
+ if arr.IsEmpty then
+   ;
+  
+  FreeAndNil(arr);
+end;
 ```
 
 
