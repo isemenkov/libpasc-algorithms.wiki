@@ -4,15 +4,16 @@
   * [TOptionalValue](#toptionalvalue)
   * [Create](#create)
   * [Insert](#insert)
-      * [PushHead](#pushhead)
-      * [PushTail](#pushtail)
+    * [PushHead](#pushhead)
+    * [PushTail](#pushtail)
   * [Remove](#remove)
-      * [PeekHead](#peekhead)
-      * [PeekTail](#peektail)
+    * [PeekHead](#peekhead)
+    * [PeekTail](#peektail)
   * [Values](#values)
-      * [PeekHead](#peekhead)
-      * [PeekTail](#peektail)
-  * [IsEmpty](#isempty)
+    * [PeekHead](#peekhead)
+    * [PeekTail](#peektail)
+* [NumEntries](#numentries)
+* [IsEmpty](#isempty)
 
 ### About
 
@@ -273,6 +274,36 @@ var
 begin
   queue := TIntegerQueue.Create;
   writeln(queue.PeekTail);
+  
+  FreeAndNil(queue);
+end;
+```
+
+
+
+### NumEntries
+
+Retrieve the number of entries in the queue.
+
+```pascal
+function NumEntries : Cardinal;
+```
+
+###### Example
+
+```pascal
+uses
+  container.queue;
+  
+type
+  TIntegerQueue = {$IFDEF FPC}type specialize{$ENDIF} TQueue<Integer>;
+	
+var
+  queue : TIntegerQueue;
+  
+begin
+  queue := TIntegerQueue.Create;
+  writeln(queue.NumEnties);
   
   FreeAndNil(queue);
 end;
