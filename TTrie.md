@@ -11,8 +11,11 @@
     * [RemoveBinary](#removebinary)
   * [Search](#search)
     * [Search](#search-1)
+    * [SearchDefaut](#searchdefault)
     * [SearchBinary](#searchbinary)
+    * [SearchBinaryDefault](#searchbinarydefault)
   * [NumEntries](#numeentries)
+  * [IsEmpty](#isempty)
 
 ### About
 
@@ -237,6 +240,36 @@ begin
 end;
 ```
 
+#### SearchDefault
+
+Look up a value from its key in a trie. Return default value if Key not exists.
+
+```pascal
+function SearchDefault (Key : AnsiString; ADefault : V) : V;
+```
+
+###### Example
+
+```pascal
+uses
+  container.trie;
+  
+type
+  TIntegerTrie = {$IFDEF FPC}type specialize{$ENDIF} TTrie<Integer>;
+
+var
+  trie : TIntegerTrie;
+  
+begin
+  trie := TIntegerTrie.Create;
+  writeln(trie.SearchDefault('test', -1));
+  
+  FreeAndNil(trie);
+end;
+```
+
+
+
 #### SearchBinary
 
 Look up a value from its key in a trie. The key is a sequence of bytes.
@@ -267,6 +300,36 @@ begin
 end;
 ```
 
+#### SearchBinaryDefault
+
+Look up a value from its key in a trie. The key is a sequence of bytes. Return default value if Key not exists.
+
+```pascal
+function SearchBinaryDefault (Key : PByte; KeyLength : Integer; ADefault :
+  V) : V;
+```
+
+###### Example
+
+```pascal
+uses
+  container.trie;
+  
+type
+  TIntegerTrie = {$IFDEF FPC}type specialize{$ENDIF} TTrie<Integer>;
+
+var
+  trie : TIntegerTrie;
+  data : array [0 .. 10] of byte;
+  
+begin
+  trie := TIntegerTrie.Create;
+  writeln(trie.SearchBinaryDefault(PByte(@data), 10, -1));
+  
+  FreeAndNil(trie);
+end;
+```
+
 
 
 ### NumEntries
@@ -292,6 +355,37 @@ var
 begin
   trie := TIntegerTrie.Create;
   writeln(trie.NumEntries);
+  
+  FreeAndNil(trie);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.trie;
+  
+type
+  TIntegerTrie = {$IFDEF FPC}type specialize{$ENDIF} TTrie<Integer>;
+
+var
+  trie : TIntegerTrie;
+  
+begin
+  trie := TIntegerTrie.Create;
+  if trie.IsEmpty then
+    ;
   
   FreeAndNil(trie);
 end;
