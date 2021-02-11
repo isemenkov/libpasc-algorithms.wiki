@@ -6,6 +6,7 @@
   * [Append](#append)
   * [Pop](#pop)
   * [NumEntries](#numentries)
+  * [IsEmpty](#isempty)
 
 ### About
 
@@ -61,7 +62,8 @@ uses
   container.binaryheap, utils.functor;
   
 type
-  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, TCompareFunctorInteger>;
+  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, 
+    TCompareFunctorInteger>;
 
 var
   heap : TIntegerMinBinaryHeap;
@@ -90,7 +92,8 @@ uses
   container.binaryheap, utils.functor;
   
 type
-  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, TCompareFunctorInteger>;
+  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, 
+    TCompareFunctorInteger>;
 
 var
   heap : TIntegerMinBinaryHeap;
@@ -122,7 +125,8 @@ uses
   container.binaryheap, utils.functor;
   
 type
-  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, TCompareFunctorInteger>;
+  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, 
+    TCompareFunctorInteger>;
 
 var
   heap : TIntegerMinBinaryHeap;
@@ -152,7 +156,8 @@ uses
   container.binaryheap, utils.functor;
   
 type
-  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, TCompareFunctorInteger>;
+  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, 
+    TCompareFunctorInteger>;
 
 var
   heap : TIntegerMinBinaryHeap;
@@ -160,6 +165,38 @@ var
 begin
   heap := TIntegerMinBinaryHeap.Create;
   writeln(heap.NumEntries);
+
+  FreeAndNil(heap);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function IsEmpty : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.binaryheap, utils.functor;
+  
+type
+  TIntegerMinBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMinBinaryHeap<Integer, 
+    TCompareFunctorInteger>;
+
+var
+  heap : TIntegerMinBinaryHeap;
+  
+begin
+  heap := TIntegerMinBinaryHeap.Create;
+  if heap.IsEmpty then
+    ;
 
   FreeAndNil(heap);
 end;
