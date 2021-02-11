@@ -6,6 +6,7 @@
   * [Append](#append)
   * [Pop](#pop)
   * [NumEntries](#numentries)
+  * [IsEmpty](#isempty)
 
 ### About
 
@@ -160,6 +161,37 @@ var
 begin
   heap := TIntegerMaxBinaryHeap.Create;
   writeln(heap.NumEntries);
+
+  FreeAndNil(heap);
+end;
+```
+
+
+
+### IsEmpty
+
+Return true if container is empty.
+
+```pascal
+function NumEntries : Boolean;
+```
+
+###### Example
+
+```pascal
+uses
+  container.binaryheap, utils.functor;
+  
+type
+  TIntegerMaxBinaryHeap = {$IFDEF FPC}type specialize{$ENDIF} TMaxBinaryHeap<Integer, TCompareFunctorInteger>;
+
+var
+  heap : TIntegerMaxBinaryHeap;
+  
+begin
+  heap := TIntegerMaxBinaryHeap.Create;
+  if heap.IsEmpty then
+    ;
 
   FreeAndNil(heap);
 end;
