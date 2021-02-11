@@ -173,7 +173,7 @@ end;
 Return true if container is empty.
 
 ```pascal
-function NumEntries : Boolean;
+function IsEmpty : Boolean;
 ```
 
 ###### Example
