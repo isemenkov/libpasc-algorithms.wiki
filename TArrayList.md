@@ -6,7 +6,7 @@
   * [Insert](#insert)
     * [Append](#append)
     * [Prepend](#prepend) 
-    * [Insert](#insert)
+	* [Insert](#insert)
   * [Remove](#remove)
     * [Remove](#remove-1)
     * [Remove range](#remove-range)
@@ -39,7 +39,6 @@ uses
 type
   generic TArrayList<T, BinaryCompareFunctor> = class
 ```
-
 BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two array items in sort and search functions.
 
 
@@ -202,10 +201,10 @@ The methods to remove data from the array.
 
 #### Remove
 
-Remove the entry at the specified location in a TArrayList. If the item at index doesn't exists, nothing happens.
+Remove the entry at the specified location in a TArrayList. If the item at index doesn't exists, nothing happens and returns false.
 
 ```pascal
-procedure Remove (AIndex: Cardinal);
+function Remove (AIndex: Cardinal) : Boolean;
 ```
 
 ###### Example
@@ -234,10 +233,10 @@ end;
 
 #### Remove range
 
-Remove a range of entries at the specified location in a TArrayList. If the items at indexes don't exists, nothing happens.
+Remove a range of entries at the specified location in a TArrayList. If the items at indexes don't exists, nothing happens and returns false.
 
 ```pascal
-procedure RemoveRange (AIndex : LongInt; ALength : LongInt);
+function RemoveRange (AIndex : LongInt; ALength : LongInt) : Boolean;
 ```
 
 ###### Example
