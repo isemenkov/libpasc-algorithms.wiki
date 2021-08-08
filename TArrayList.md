@@ -27,6 +27,10 @@
       * [Next](#next)
       * [Value](#value)
       * [Index](#index)
+* [Additional](#additional)
+     * [TFilterEnumerator](#tfilterenumerator)
+     * [TAccumulate](#taccumulate)
+     * [TMap](#tmap)
 
 ### About
 
@@ -772,3 +776,30 @@ begin
   FreeAndNil(arr);
 end;
 ```
+
+
+
+### Additional
+
+#### TFilterEnumerator
+
+Class provides filtering enumerator by [TUnaryFunctor](https://github.com/isemenkov/pascalutils/wiki/TUnaryFunctor). 
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TFilterEnumerator).
+
+
+
+#### TAccumulate
+
+Accumulate iterable object data using functor.
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TAccumulate).
+
+
+
+#### TMap
+
+Map applying the given functor to each item of a given iterable object.
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TMap).
+
