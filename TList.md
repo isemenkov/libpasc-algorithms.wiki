@@ -16,6 +16,7 @@
   * [Length](#length)
   * [IsEmpty](#isempty)
   * [Iterate](#iterate)
+      * [For ... in ...](#for--in-)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
     * [TIterator](#titerator) 
@@ -23,6 +24,10 @@
       * [Prev](#prev)
       * [Next](#next)
       * [Value](#value)
+* [Additional](#additional)
+  * [TFilterEnumerator](#tfilterenumerator)
+  * [TAccumulate](#taccumulate)
+  * [TMap](#tmap)
 
 ### About
 
@@ -35,7 +40,6 @@ uses
 type
   generic TList<T, BinaryCompareFunctor> = class
 ```
-
 BinaryCompareFunctor is based on [utils.functor.TBinaryFunctor](https://github.com/isemenkov/pascalutils/blob/master/source/utils.functor.pas) interface and used to compare two array items in sort and search functions.
 
 
@@ -393,6 +397,12 @@ type
 
 [TBidirectionalIterator](https://github.com/isemenkov/pascalutils/blob/master/source/utils.enumerate.pas) is a abstract class which provide interface for iterable object that can moves to both sides.
 
+
+
+#### For ... in ...
+
+Use for ... in ... operator for iterates over container items.
+
 ###### Example
 
 ```pascal
@@ -404,12 +414,12 @@ type
  
 var
   list : TIntegerList;
-  iterator : TIntegerList.TIterator;
+  val : Integer;
   
 begin
   list := TIntegerList.Create;
   
-  for iterator in list do
+  for val in list do
     ;
   
   FreeAndNil(list);
@@ -623,3 +633,25 @@ begin
   FreeAndNil(list);
 end;
 ```
+
+
+
+### Additional
+
+#### TFilterEnumerator
+
+Class provides filtering enumerator by [TUnaryFunctor](https://github.com/isemenkov/pascalutils/wiki/TUnaryFunctor).
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TFilterEnumerator).
+
+#### TAccumulate
+
+Accumulate iterable object data using functor.
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TAccumulate).
+
+#### TMap
+
+Map applying the given functor to each item of a given iterable object.
+
+*More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TMap).
