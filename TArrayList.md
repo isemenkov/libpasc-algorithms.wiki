@@ -17,6 +17,7 @@
   * [Length](#length)
   * [IsEmpty](#isempty)
   * [Iterate](#iterate)
+      * [For ... in ...](#forin)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
     * [TIterator](#titerator) 
@@ -467,6 +468,12 @@ type
 
 [TBidirectionalIterator](https://github.com/isemenkov/pascalutils/blob/master/source/utils.enumerate.pas) is a abstract class which provide interface for iterable object that can moves to both sides.
 
+
+
+#### For ... in ...
+
+Use for ... in ... operator for iterates over container items.
+
 ###### Example
 
 ```pascal
@@ -478,12 +485,12 @@ type
  
 var
   arr : TIntegerArray;
-  iterator : TIntegerArray.TIterator;
+  val : Integer;
   
 begin
   arr := TIntegerArray.Create;
   
-  for iterator in arr do
+  for val in arr do
     ;
   
   FreeAndNil(arr);
