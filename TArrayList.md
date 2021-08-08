@@ -17,7 +17,7 @@
   * [Length](#length)
   * [IsEmpty](#isempty)
   * [Iterate](#iterate)
-      * [For ... in ...](#forin)
+      * [For ... in ...](#for--in-)
     * [FirstEntry](#firstentry)
     * [LastEntry](#lastentry)  
     * [TIterator](#titerator) 
