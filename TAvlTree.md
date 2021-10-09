@@ -295,7 +295,7 @@ type
 
 var
   tree : TIntStrAvlTree;
-  iterator : TIntStrAvlTree.TIterator;
+  iterator : TIntStrAvlTree.TAvlKeyValuePair;
   
 begin
   tree := TIntStrAvlTree.Create;
