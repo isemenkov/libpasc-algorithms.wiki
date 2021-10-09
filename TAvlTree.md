@@ -295,11 +295,11 @@ type
 
 var
   tree : TIntStrAvlTree;
-  iterator : TIntStrAvlTree.TAvlKeyValuePair;
+  pair : TIntStrAvlTree.TAvlKeyValuePair;
   
 begin
   tree := TIntStrAvlTree.Create;
-  for iterator in tree do
+  for pair in tree do
     ;
   
   FreeAndNil(tree);
